@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaukab's Writing Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { 
+            background: linear-gradient(180deg, #0a0a0a 0%, #171717 50%, #0f0f0f 100%);
+            min-height: 100vh;
+        }
+        textarea:focus, input:focus { 
+            outline: none; 
+            box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.15);
+            border-color: #f472b6;
+        }
+        textarea, input { transition: all 0.3s ease; }
+        textarea:hover, input:hover { border-color: #525252; }
+        .card {
+            background: linear-gradient(145deg, rgba(23,23,23,0.9) 0%, rgba(10,10,10,0.95) 100%);
+            backdrop-filter: blur(10px);
+        }
+        .tab-active {
+            background: linear-gradient(135deg, rgba(244, 114, 182, 0.1) 0%, rgba(251, 191, 36, 0.05) 100%);
+            border-color: #f472b6;
+            color: #f472b6;
+        }
+        .skill-tag {
+            background: linear-gradient(135deg, rgba(244, 114, 182, 0.1) 0%, rgba(192, 132, 252, 0.1) 100%);
+            border: 1px solid rgba(244, 114, 182, 0.3);
+        }
+        .poem-card {
+            border-left: 3px solid #f472b6;
+            background: linear-gradient(90deg, rgba(244, 114, 182, 0.05) 0%, transparent 100%);
+        }
+        .script-card {
+            border-left: 3px solid #fbbf24;
+            background: linear-gradient(90deg, rgba(251, 191, 36, 0.05) 0%, transparent 100%);
+        }
+        ::selection {
+            background: rgba(244, 114, 182, 0.3);
+            color: white;
+        }
+    </style>
+</head>
+<body class="font-sans text-neutral-300 antialiased">
+    
+    <header class="sticky top-0 z-50 border-b border-neutral-800/50 bg-neutral-950/80 backdrop-blur-xl">
+        <div class="max-w-4xl mx-auto px-6 py-5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 via-rose-400 to-amber-400 flex items-center justify-center text-xl shadow-lg shadow-pink-500/20">✦</div>
+                    <div>
+                        <h1 class="font-serif text-2xl font-semibold text-white tracking-tight">Kaukab's Writing Lab</h1>
+                        <p class="text-xs text-neutral-500 tracking-widest uppercase mt-0.5">Comma Chameleon Studio</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <p class="text-xs text-neutral-500">Teacher</p>
+                    <p class="text-sm text-pink-400 font-medium">Natasha Pinto</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="border-b border-neutral-800/50 bg-neutral-950/50 backdrop-blur-sm sticky top-[73px] z-40">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="flex gap-1">
+                <button onclick="showTab('progress')" id="tab-progress" class="tab-btn px-5 py-3.5 text-sm font-medium border-b-2 border-transparent text-neutral-400 hover:text-white transition-all tab-active">Progress</button>
+                <button onclick="showTab('work')" id="tab-work" class="tab-btn px-5 py-3.5 text-sm font-medium border-b-2 border-transparent text-neutral-400 hover:text-white transition-all">Past Work</button>
+                <button onclick="showTab('assignment')" id="tab-assignment" class="tab-btn px-5 py-3.5 text-sm font-medium border-b-2 border-transparent text-neutral-400 hover:text-white transition-all">Assignment</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-6 py-10">
+        
+        <section id="content-progress" class="tab-content space-y-10">
+            
+            <div class="card rounded-2xl border border-neutral-800/50 p-8">
+                <div class="flex items-start gap-4 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 to-purple-500 flex items-center justify-center text-lg flex-shrink-0">🌸</div>
+                    <div>
+                        <h2 class="font-serif text-2xl text-white mb-1">Origin Story</h2>
+                        <p class="text-sm text-neutral-500">The soul behind the words</p>
+                    </div>
+                </div>
+                <div class="space-y-4 font-serif text-lg text-neutral-300 leading-relaxed">
+                    <p><span class="text-pink-400">Kaukab</span> is a young woman living in Australia. Sophisticated and sincere, she surprises with her silly side—which emerges brilliantly in her satirical script writing.</p>
+                    <p>If you read her poems, the sincerity and curiosity of her soul becomes obvious. She's a writer with a lot to say about <span class="text-amber-400">life</span>, <span class="text-pink-400">love</span>, and <span class="text-purple-400">culture</span>.</p>
+                    <p class="text-neutral-400 italic">Nice to everyone, she's still got a naughty side—but you'll have to read her stories and get to know her better to see the side she doesn't want Santa to see.</p>
+                </div>
+            </div>
+
+            <div class="card rounded-2xl border border-neutral-800/50 p-8">
+                <h3 class="font-serif text-xl text-white mb-6 flex items-center gap-3"><span class="text-pink-400">◆</span> Skills Developing</h3>
+                <div class="flex flex-wrap gap-3">
+                    <span class="skill-tag px-4 py-2 rounded-full text-sm text-pink-300">Poetic Self-Expression</span>
+                    <span class="skill-tag px-4 py-2 rounded-full text-sm text-purple-300">Metaphor & Imagery</span>
+                    <span class="skill-tag px-4 py-2 rounded-full text-sm text-amber-300">Satirical Comedy</span>
+                    <span class="skill-tag px-4 py-2 rounded-full text-sm text-pink-300">Script Writing</span>
+                    <span class="skill-tag px-4 py-2 rounded-full text-sm text-purple-300">Abstract Imagery</span>
+                    <span class="skill-tag px-4 py-2 rounded-full text-sm text-amber-300">Voice Development</span>
+                    <span class="skill-tag px-4 py-2 rounded-full text-sm text-pink-300">Short Story Structure</span>
+                </div>
+            </div>
+
+            <div class="card rounded-2xl border border-neutral-800/50 p-8">
+                <h3 class="font-serif text-xl text-white mb-4 flex items-center gap-3"><span class="text-amber-400">✦</span> A Note from Natasha</h3>
+                <div class="space-y-4 text-neutral-300 leading-relaxed">
+                    <p>Working with Kaukab has been a journey of watching someone find their voice in real time. Her writing reflects both <span class="text-pink-400">persistence</span> and <span class="text-amber-400">adaptability</span>—she maintains steady engagement with her work while using the spaces between sessions to refine ideas independently.</p>
+                    <p>A key highlight has been her completion of <span class="text-white font-medium">"Through the Keyhole"</span> — a short story she developed from our joint brainstorming sessions and finished on her own. The piece demonstrates clear growth in voice, structure, and tone.</p>
+                    <p>Her <span class="text-pink-400">Vocal profile is now active</span>, and she has begun uploading her own pieces independently — a major step toward building a consistent creative portfolio. Kaukab's emerging ability to blend spontaneity with structure—to move fluidly between brainstorming, drafting, and refining—marks an important milestone in her development.</p>
+                    <p class="text-neutral-500 italic border-l-2 border-pink-500/30 pl-4 mt-6">"Sometimes growth happens in the spaces between sessions. Sometimes the gentleness is the work."</p>
+                    <p class="text-right text-neutral-500 text-sm mt-4">— Natasha Pinto</p>
+                </div>
+            </div>
+
+            <div class="card rounded-2xl border border-neutral-800/50 p-8">
+                <h3 class="font-serif text-xl text-white mb-6 flex items-center gap-3"><span class="text-purple-400">→</span> Current Goals</h3>
+                <ul class="space-y-3">
+                    <li class="flex items-start gap-3 text-neutral-300"><span class="text-pink-400 mt-1">○</span><span>Finalize and upload her longer short story</span></li>
+                    <li class="flex items-start gap-3 text-neutral-300"><span class="text-pink-400 mt-1">○</span><span>Enter three new Vocal challenges</span></li>
+                    <li class="flex items-start gap-3 text-neutral-300"><span class="text-pink-400 mt-1">○</span><span>Continue posting regularly on Vocal</span></li>
+                    <li class="flex items-start gap-3 text-neutral-300"><span class="text-pink-400 mt-1">○</span><span>Develop 1–2 new poems centered on personal imagery or reflection</span></li>
+                    <li class="flex items-start gap-3 text-neutral-300"><span class="text-pink-400 mt-1">○</span><span>Maintain consistent practice with timed creative prompts</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="content-work" class="tab-content space-y-10 hidden">
+            
+            <div class="text-center py-6">
+                <h2 class="font-serif text-3xl text-white mb-2">The Archive</h2>
+                <p class="text-neutral-500">Poems, prose, and scripts from Kaukab's journey</p>
+            </div>
+
+            <div class="card rounded-2xl border border-neutral-800/50 overflow-hidden">
+                <div class="poem-card p-8">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-xs uppercase tracking-widest text-pink-400">Poetry</span>
+                        <span class="text-neutral-600">•</span>
+                        <span class="text-xs text-neutral-500">On Softness & Light</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-white mb-6">Catching Emotions, Catching Feeling</h3>
+                    <div class="font-serif text-lg text-neutral-300 leading-loose space-y-4">
+                        <p>My honey—soft skin<br>under the shining blue sky.<br>My vanilla beams<br>spread across my being.</p>
+                        <p>I am catching feelings, gathering emotions<br>beautiful, <span class="text-pink-400 italic">feminine</span>.</p>
+                        <p>Rosy and daisy-bright,<br>white and sugary,<br>buttercup-flavoured.</p>
+                        <p>I find myself draped<br>in feeling.</p>
+                        <p>My glasses are rose-coloured<br>Rose-tinted eyes<br>I savour each moment<br>in my heart.</p>
+                        <p>I am collecting memories of senses—<br><span class="text-amber-400 italic">one for all.</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card rounded-2xl border border-neutral-800/50 overflow-hidden">
+                <div class="poem-card p-8">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-xs uppercase tracking-widest text-pink-400">Poetry</span>
+                        <span class="text-neutral-600">•</span>
+                        <span class="text-xs text-neutral-500">On the Mundane & the Mind</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-white mb-6">Life These Days</h3>
+                    <div class="font-serif text-lg text-neutral-300 leading-loose">
+                        <p>My head is a spinning ball<br>The weather—the only constant in it all<br>Mundane things rain in my mind<br>The important ones, not all the time</p>
+                        <p class="mt-4">Worried that I'm drifting<br>Worried that I'm unbecoming<br>Worried that I'm <span class="text-pink-400 italic">impostering</span></p>
+                        <p class="mt-4">Excited for nothing<br>For I am living for nothing</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card rounded-2xl border border-neutral-800/50 overflow-hidden">
+                <div class="poem-card p-8">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-xs uppercase tracking-widest text-pink-400">Poetry</span>
+                        <span class="text-neutral-600">•</span>
+                        <span class="text-xs text-neutral-500">On Unconditional Love & Connection</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-white mb-6">Your Love, Flawed Love</h3>
+                    <div class="font-serif text-lg text-neutral-300 leading-loose space-y-4">
+                        <p>I have something to say; will you listen?<br>Without fear, criticism and judgment<br>Will you hold your bias and let me speak?<br>Even when I falter in my speech?<br>Even if the world isn't on fire<br>And there's no rush, no urgency</p>
+                        <p>Will you hold my words like a fragile glass,<br>or will they shatter with your glance?</p>
+                        <p>Will you still love me when I weep<br>and have become like a shattered shield…<br>Will you hold my hand and make me calm?<br>Even as my voice shakes like a storm?</p>
+                        <p class="text-neutral-400 italic">Looking beyond the frozen sea<br>Dragging my body on thin ice<br>Broken bones, torn skin<br>Reaching for a soul, to set it free<br>There is nothing more clear than this plea</p>
+                        <p class="text-pink-300">Will you be able to hold that up?<br>Am I being delusional?<br>Is this possible?<br>Is this too much?</p>
+                        <p>You're kind,<br>You're mine,<br>And you love me</p>
+                        <p>But your love is flawed<br>Your love is raw<br>Your love is real<br>Is this all you can give me?</p>
+                        <p class="text-amber-300 italic">Is this all too much or is this fine?<br>Am I being delusional, or is this love real…<br>And will it ever be mine?</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card rounded-2xl border border-neutral-800/50 overflow-hidden">
+                <div class="poem-card p-8">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-xs uppercase tracking-widest text-pink-400">Poetry</span>
+                        <span class="text-neutral-600">•</span>
+                        <span class="text-xs text-neutral-500">A Moment of Meeting Myself</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-white mb-6">Just Seen</h3>
+                    <div class="font-serif text-lg text-neutral-300 leading-loose space-y-4">
+                        <p>It happened over the bouquet of moments<br>A moment of epiphany<br>Brushing against my ego<br>Crippled, collapsing inward</p>
+                        <p>Myself draped in ambitions, illusions, and confusions<br>Layered, unfolding: one after the other</p>
+                        <p>I found the light reaching from the place beyond the grief<br>I found my voice hidden under the dirt of doubts and disbelief</p>
+                        <p class="text-neutral-400">It was in a soft knock<br>A whisper of a bird<br>A pappus of dandelions<br>The corolla of a wildflower<br>A clove of deep neem</p>
+                        <p class="text-pink-300 italic">That I saw myself for the first time<br>Soul first</p>
+                        <p>A drop in the stomach like a sailor's prayer<br>before the sour sea swallows the sky<br>A thumping in the chest<br>A light whisper<br>A sigh of relief<br>A breath I didn't know I was holding</p>
+                        <p>It did not come with the thunder<br>It did not feel heavy<br>No earth shaken<br>No sky shattered<br>It was just enough—a quiet sound</p>
+                        <p class="text-amber-300">I heard myself for the first time<br><span class="italic">I met myself for the very first time</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card rounded-2xl border border-neutral-800/50 overflow-hidden">
+                <div class="poem-card p-8">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-xs uppercase tracking-widest text-purple-400">Creative Prose</span>
+                        <span class="text-neutral-600">•</span>
+                        <span class="text-xs text-neutral-500">Personal Essay</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-white mb-2">Unclipping My Wings</h3>
+                    <p class="text-neutral-500 italic mb-6">Resigning from the Role of Self-Skeptic Inner Saboteur</p>
+                    <div class="font-serif text-lg text-neutral-300 leading-relaxed space-y-4">
+                        <p class="text-neutral-400 text-sm uppercase tracking-wider">Subject: Immediate Resignation from the Role of Self-Skeptic Inner Saboteur<br>To: Internal Committee of Overthinkers and Regret Managers</p>
+                        <p>I respectfully—but forcefully, somewhat resentfully, passive-aggressively, enthusiastically, peacefully, a little bit freely, happily, cheerfully, confidently, boldly, wholeheartedly, authentically, with conviction, without inhibition, and with no self-loathing or hesitation—write this letter to officially and effectively resign from the unpaid role of <span class="text-pink-400">"Self-Skeptic Inner Saboteur."</span></p>
+                        <p class="text-neutral-400 italic">Yes, a long list of adjectives, which took years of emotional labor, personal failure, chronic favor, inner tremor, fractured honor, buried pride, crushed esteem, crumpled mirror, dim glitter, lost laughter, wasted time, sleepless nights, joyless life...</p>
+                        <p>I have gone from Jim Rohn's wisdom to GaryVee's boldness to David Goggins's pain cave to Gabor Maté's emotional reign to Brené Brown's vulnerability—all while self-doubting and second-guessing myself with <span class="text-amber-400">remarkable consistency</span>.</p>
+                        <p class="border-l-2 border-pink-500/50 pl-4 text-pink-200 italic">In this moment, under no illusion, with a heart full of conclusion, I am promoting myself to self-starter, self-believer, self-healer, self-truster, self-witness, self-dreamer, self-lifter, self-embracer, and self-honorer.</p>
+                        <p class="text-neutral-500 text-sm mt-6">Exit Checklist: ☑ Returned my badge of shame and self-doubt</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card rounded-2xl border border-neutral-800/50 overflow-hidden">
+                <div class="script-card p-8">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-xs uppercase tracking-widest text-amber-400">Script</span>
+                        <span class="text-neutral-600">•</span>
+                        <span class="text-xs text-neutral-500">Satirical Comedy</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-white mb-2">Being Influenced</h3>
+                    <p class="text-neutral-500 italic mb-6">A broke couple tries to go viral with a six-day cultural awareness challenge</p>
+                    <div class="font-mono text-sm text-neutral-300 leading-relaxed space-y-4 bg-neutral-900/50 rounded-lg p-6">
+                        <p><span class="text-amber-400 font-bold">ADAM:</span> Thinking of any viral content ideas yet?</p>
+                        <p><span class="text-pink-400 font-bold">EVE:</span> No!</p>
+                        <p><span class="text-amber-400 font-bold">ADAM:</span> What do you mean no? Why? Eve we need you to use your weird brain—we are running out of food. For God's sake, we'll be out on the street next week if we don't pay our rent.</p>
+                        <p class="text-neutral-500 italic">(Little did Adam know that the food they ate last night was something Eve picked up from the street.)</p>
+                        <p><span class="text-pink-400 font-bold">EVE:</span> I did it.</p>
+                        <p><span class="text-amber-400 font-bold">ADAM:</span> What?</p>
+                        <p><span class="text-pink-400 font-bold">EVE:</span> I did a live stream this morning. I think it went viral; my phone has not stopped buzzing, but I am afraid to look at it.</p>
+                        <p><span class="text-amber-400 font-bold">ADAM:</span> …WHAT? Why won't you look at it?</p>
+                        <p class="text-neutral-500 italic">(Adam, uneven on his feet, quickly looks for his phone, opens TikTok, goes to their channel "Adam&EveHeaven"—50k followers!!! Goes to the video—10 million views!!)</p>
+                        <p><span class="text-amber-400 font-bold">ADAM:</span> Eve!!! What did you do!! We have 50k followers, Eve, and 10 million views!!!</p>
+                    </div>
+                    <div class="mt-6 p-4 bg-neutral-800/30 rounded-lg">
+                        <p class="text-xs uppercase tracking-widest text-neutral-500 mb-2">Sample Comments:</p>
+                        <div class="text-sm text-neutral-400 space-y-1 font-mono">
+                            <p>"Just go to Africa guys"</p>
+                            <p>"Check Costco, they sell everything in bulk, maybe kids too."</p>
+                            <p>"Ask Elon, he probably has a spare."</p>
+                            <p>"Bro just livestream yourself in a slum and call it a documentary. Netflix will buy it."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card rounded-2xl border border-neutral-800/50 overflow-hidden">
+                <div class="poem-card p-8">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-xs uppercase tracking-widest text-pink-400">Poetry</span>
+                        <span class="text-neutral-600">•</span>
+                        <span class="text-xs text-neutral-500">From the Script</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-white mb-6">Mirror, Mirror</h3>
+                    <div class="font-serif text-lg text-neutral-300 leading-loose text-center">
+                        <p>Spend it all,<br>Brick by brick,<br>Fell—they all.</p>
+                        <p class="mt-4">Pretend, play,<br>Plan their way,<br>Nothing matters<br>Whatever they say.</p>
+                        <p class="mt-4">Mirror, Mirror<br>Look it down,<br>Truth, honesty,<br>Lost in the clown</p>
+                        <p class="mt-4 text-pink-300 italic">all that matters, is already there<br>All that they have, they'll forever share<br>but fame can't feed six kids and stare</p>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+
+        <section id="content-assignment" class="tab-content space-y-8 hidden">
+            
+            <div class="text-center py-6">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pink-500/10 border border-pink-500/20 text-pink-400 text-sm mb-4"><span>✦</span> Current Assignment</div>
+                <h2 class="font-serif text-4xl text-white mb-2">The Vocal Challenge</h2>
+                <p class="text-neutral-500 max-w-lg mx-auto">Build your public voice. Submit to three Vocal challenges this month.</p>
+            </div>
+
+            <div class="card rounded-2xl border border-neutral-800/50 p-8">
+                <h3 class="font-serif text-xl text-white mb-6 flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-pink-500/20 flex items-center justify-center text-pink-400 text-sm">1</span> Choose Your Challenges</h3>
+                <p class="text-neutral-400 mb-4">Browse Vocal's current challenges. Pick three that speak to you—at least one should be poetry.</p>
+                <div class="space-y-3">
+                    <div><label class="text-xs uppercase tracking-widest text-neutral-500 mb-2 block">Challenge 1</label><input type="text" id="challenge1" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-4 py-3 text-white placeholder-neutral-600" placeholder="e.g., 'The Poetry of Belonging'"></div>
+                    <div><label class="text-xs uppercase tracking-widest text-neutral-500 mb-2 block">Challenge 2</label><input type="text" id="challenge2" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-4 py-3 text-white placeholder-neutral-600" placeholder="e.g., 'Love Letters'"></div>
+                    <div><label class="text-xs uppercase tracking-widest text-neutral-500 mb-2 block">Challenge 3</label><input type="text" id="challenge3" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-4 py-3 text-white placeholder-neutral-600" placeholder="e.g., 'Fiction Challenge'"></div>
+                </div>
+            </div>
+
+            <div class="card rounded-2xl border border-neutral-800/50 p-8">
+                <h3 class="font-serif text-xl text-white mb-6 flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-pink-500/20 flex items-center justify-center text-pink-400 text-sm">2</span> Draft Your First Piece</h3>
+                <p class="text-neutral-400 mb-4">Write freely. Let the words flow before you edit. What story or poem is asking to be written?</p>
+                <textarea id="draft1" rows="12" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-4 py-3 text-white placeholder-neutral-600 font-serif text-lg leading-relaxed" placeholder="Start writing here...
+
+Let it be messy. Let it be honest.
+The polish comes later."></textarea>
+            </div>
+
+            <div class="card rounded-2xl border border-neutral-800/50 p-8">
+                <h3 class="font-serif text-xl text-white mb-6 flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-pink-500/20 flex items-center justify-center text-pink-400 text-sm">3</span> Reflection</h3>
+                <p class="text-neutral-400 mb-4">After writing, pause. What surprised you? What felt true?</p>
+                <textarea id="reflection" rows="6" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-4 py-3 text-white placeholder-neutral-600" placeholder="What emerged that you didn't expect?"></textarea>
+            </div>
+
+            <div class="card rounded-2xl border border-neutral-800/50 p-8">
+                <h3 class="font-serif text-xl text-white mb-6 flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-pink-500/20 flex items-center justify-center text-pink-400 text-sm">4</span> Words of the Week</h3>
+                <p class="text-neutral-400 mb-4">Collect beautiful words. Use at least three in your writing this week.</p>
+                <div class="flex flex-wrap gap-3 mb-4">
+                    <span class="px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-300 text-sm">Whimsical</span>
+                    <span class="px-4 py-2 rounded-full bg-pink-500/10 border border-pink-500/20 text-pink-300 text-sm">Luminous</span>
+                    <span class="px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-sm">Nestling</span>
+                    <span class="px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-300 text-sm">Cocooning</span>
+                    <span class="px-4 py-2 rounded-full bg-pink-500/10 border border-pink-500/20 text-pink-300 text-sm">Dawdling</span>
+                    <span class="px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-sm">Spirited</span>
+                </div>
+                <input type="text" id="newWords" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-4 py-3 text-white placeholder-neutral-600" placeholder="Add your own words...">
+            </div>
+
+            <div class="card rounded-2xl border border-pink-500/20 bg-gradient-to-br from-pink-500/5 to-purple-500/5 p-8 text-center">
+                <div class="max-w-lg mx-auto">
+                    <p class="font-serif text-2xl text-white italic mb-4">"The voice is already yours. Now use it."</p>
+                    <p class="text-neutral-500 text-sm">Your Vocal readers are waiting.<br>What are you going to tell them?</p>
+                    <p class="text-pink-400 text-xs uppercase tracking-widest mt-6">✦ Sometimes the gentleness is the work.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-neutral-800/50 mt-20">
+        <div class="max-w-4xl mx-auto px-6 py-8 text-center">
+            <p class="text-neutral-600 text-sm"><span class="text-pink-400">Kaukab's Writing Lab</span> · Comma Chameleon Studio</p>
+            <p class="text-neutral-700 text-xs mt-2">Voice in Progress</p>
+        </div>
+    </footer>
+
+    <script>
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('tab-active'));
+            document.getElementById('content-' + tabName).classList.remove('hidden');
+            document.getElementById('tab-' + tabName).classList.add('tab-active');
+        }
+        const STORAGE_KEY = 'kaukab-writing-lab';
+        function saveData() {
+            const data = {
+                challenge1: document.getElementById('challenge1')?.value || '',
+                challenge2: document.getElementById('challenge2')?.value || '',
+                challenge3: document.getElementById('challenge3')?.value || '',
+                draft1: document.getElementById('draft1')?.value || '',
+                reflection: document.getElementById('reflection')?.value || '',
+                newWords: document.getElementById('newWords')?.value || '',
+                savedAt: new Date().toISOString()
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+        function loadData() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                const data = JSON.parse(saved);
+                if (document.getElementById('challenge1')) document.getElementById('challenge1').value = data.challenge1 || '';
+                if (document.getElementById('challenge2')) document.getElementById('challenge2').value = data.challenge2 || '';
+                if (document.getElementById('challenge3')) document.getElementById('challenge3').value = data.challenge3 || '';
+                if (document.getElementById('draft1')) document.getElementById('draft1').value = data.draft1 || '';
+                if (document.getElementById('reflection')) document.getElementById('reflection').value = data.reflection || '';
+                if (document.getElementById('newWords')) document.getElementById('newWords').value = data.newWords || '';
+            }
+        }
+        document.querySelectorAll('input, textarea').forEach(el => { el.addEventListener('input', () => { saveData(); }); });
+        window.addEventListener('load', loadData);
+    </script>
+</body>
+</html>
